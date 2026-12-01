@@ -10,7 +10,7 @@ export const NotFound: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <p className="text-[10px] uppercase tracking-widest font-bold text-[#8C7E6D] mb-6">
+        <p className="text-[10px] uppercase tracking-widest font-bold text-[#756654] mb-6">
           Page not found
         </p>
         <h1 className="text-4xl md:text-5xl font-serif italic text-[#2D2926] mb-8">

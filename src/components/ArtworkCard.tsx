@@ -36,7 +36,7 @@ export const ArtworkCard: React.FC<Props> = ({ artwork, index, compact = false }
             <NavLink to={`/work/${artwork.id}`}>{artwork.title}</NavLink>
           </h3>
           {!compact && (
-            <p className="text-[10px] uppercase tracking-widest text-[#8C7E6D] mb-2">{artwork.medium}, {artwork.year}</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#756654] mb-2">{artwork.medium}, {artwork.year}</p>
           )}
         </div>
         {!compact && (
@@ -44,12 +44,12 @@ export const ArtworkCard: React.FC<Props> = ({ artwork, index, compact = false }
             {artwork.price > 0 ? (
               <span>${artwork.price.toLocaleString()}</span>
             ) : (
-              <span className="text-[#8C7E6D]">Inquire</span>
+              <span className="text-[#756654]">Inquire</span>
             )}
             {artwork.status === 'sold' ? (
-              <span className="opacity-40 italic">Sold</span>
+              <span className="text-[#756654] italic">Sold</span>
             ) : artwork.status === 'not-for-sale' ? (
-              <span className="opacity-40 italic">Not for sale</span>
+              <span className="text-[#756654] italic">Not for sale</span>
             ) : (
               <span className="text-[#5E503F]">Available</span>
             )}

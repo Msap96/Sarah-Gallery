@@ -59,10 +59,10 @@ export const WorkDetail: React.FC = () => {
 
   return (
     <div className="flex-grow flex flex-col md:flex-row bg-[#F7F5F2]">
-      <div className="w-full md:w-2/3 h-[60vh] md:h-auto min-h-[calc(100vh-5rem)] bg-[#EAE7E1] flex flex-col items-center justify-center p-8 md:p-16 relative">
+      <div className="artwork-stage w-full md:w-2/3 bg-[#EAE7E1] flex flex-col items-center p-8 md:p-16 relative">
         <NavLink
           to="/gallery"
-          className="absolute top-8 left-8 md:top-12 md:left-12 flex items-center text-[10px] font-bold tracking-widest uppercase text-[#8C7E6D] hover:text-[#2D2926] transition-colors z-10"
+          className="self-start shrink-0 mb-6 min-h-11 flex items-center text-[10px] font-bold tracking-widest uppercase text-[#756654] hover:text-[#2D2926] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to gallery
         </NavLink>
@@ -72,7 +72,7 @@ export const WorkDetail: React.FC = () => {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="w-full flex justify-center"
+            className="w-full flex flex-1 items-center justify-center"
           >
             <RoomView work={work} />
           </motion.div>
@@ -82,7 +82,7 @@ export const WorkDetail: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="max-w-full max-h-full flex items-center justify-center"
+            className="w-full flex flex-1 items-center justify-center"
           >
             <ArtImage
               src={activeImage}
@@ -90,7 +90,7 @@ export const WorkDetail: React.FC = () => {
               priority
               fit="contain"
               sizes="(min-width: 768px) 66vw, 100vw"
-              className="max-w-full max-h-full object-contain shadow-sm border border-[#E5E1DA]"
+              className="artwork-photo max-w-full object-contain shadow-sm border border-[#E5E1DA]"
             />
           </motion.div>
         )}
@@ -157,11 +157,11 @@ export const WorkDetail: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <h1 className="text-4xl lg:text-3xl font-serif mb-1 italic text-[#2D2926]">{work.title}</h1>
-          <p className="text-[10px] uppercase tracking-widest text-[#8C7E6D] mb-8">{work.medium}, {work.year}</p>
+          <p className="text-[10px] uppercase tracking-widest text-[#756654] mb-8">{work.medium}, {work.year}</p>
 
           <div className="space-y-4 text-[10px] uppercase tracking-widest text-[#2D2926] mb-12">
             <div className="flex justify-between border-b border-[#E5E1DA] pb-2">
-              <span className="opacity-40">Dimensions</span>
+              <span className="text-[#756654]">Dimensions</span>
               <span className="text-right">{formatDimensions(work)}</span>
             </div>
             <div className="flex justify-between border-b border-[#E5E1DA] pb-2">
@@ -174,25 +174,25 @@ export const WorkDetail: React.FC = () => {
 
           {work.description && (
             <div className="mb-12">
-              <h3 className="text-[10px] uppercase tracking-widest font-bold mb-4 text-[#8C7E6D]">About the work</h3>
+              <h3 className="text-[10px] uppercase tracking-widest font-bold mb-4 text-[#756654]">About the work</h3>
               <p className="font-serif text-lg leading-relaxed italic text-[#5E503F]">{work.description}</p>
             </div>
           )}
 
           <div className="flex flex-col space-y-4 mt-auto">
-            <h3 className="text-[10px] uppercase tracking-widest font-bold mb-2 text-[#8C7E6D]">Acquisition</h3>
+            <h3 className="text-[10px] uppercase tracking-widest font-bold mb-2 text-[#756654]">Acquisition</h3>
             {work.status === 'sold' ? (
-              <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#8C7E6D] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
+              <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#756654] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
                 Sold Out
               </button>
             ) : work.status === 'not-for-sale' ? (
-              <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#8C7E6D] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
+              <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#756654] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
                 Not for Sale
               </button>
             ) : (
               <button
                 onClick={() => { setInquiryResult('idle'); setIsInquiryModalOpen(true); }}
-                className="w-full py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold"
+                className="w-full min-h-11 py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold"
               >
                 Inquire about this work
               </button>
@@ -211,17 +211,17 @@ export const WorkDetail: React.FC = () => {
           <form onSubmit={handleInquirySubmit} className="space-y-4" aria-busy={sending}>
             <p className="text-xs text-[#5E503F]">Ask about “{work.title}”. The studio will respond by email.</p>
             <label className="block text-xs" htmlFor="inquiry-name">Name</label>
-            <input disabled={sending} id="inquiry-name" name="name" autoComplete="name" required maxLength={120} type="text" value={name} onChange={e => setName(e.target.value)} className="w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-sm" />
+            <input disabled={sending} id="inquiry-name" name="name" autoComplete="name" required maxLength={120} type="text" value={name} onChange={e => setName(e.target.value)} className="min-h-11 w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-base" />
             <label className="block text-xs" htmlFor="inquiry-email">Email</label>
-            <input disabled={sending} id="inquiry-email" name="email" autoComplete="email" required maxLength={254} type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-sm" />
+            <input disabled={sending} id="inquiry-email" name="email" autoComplete="email" required maxLength={254} type="email" value={email} onChange={e => setEmail(e.target.value)} className="min-h-11 w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-base" />
             <label className="block text-xs" htmlFor="inquiry-message">Message (optional)</label>
-            <textarea disabled={sending} id="inquiry-message" name="message" maxLength={5000} value={message} onChange={e => setMessage(e.target.value)} className="w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-sm resize-none" rows={3} />
+            <textarea disabled={sending} id="inquiry-message" name="message" maxLength={5000} value={message} onChange={e => setMessage(e.target.value)} className="w-full bg-white/50 border border-[#E5E1DA] px-3 py-2 text-base resize-none" rows={3} />
             <div hidden aria-hidden="true">
               <label htmlFor="inquiry-website">Website</label>
               <input id="inquiry-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
             </div>
             {inquiryResult === 'error' && <p role="alert" className="text-sm text-red-800">{inquiryError}</p>}
-            <button disabled={sending} type="submit" className="w-full border border-[#2D2926] py-3 text-[10px] uppercase tracking-widest font-bold hover:bg-[#2D2926] hover:text-[#F7F5F2] disabled:opacity-50">
+            <button disabled={sending} type="submit" className="w-full min-h-11 border border-[#2D2926] py-3 text-[10px] uppercase tracking-widest font-bold hover:bg-[#2D2926] hover:text-[#F7F5F2] disabled:opacity-50">
               {sending ? 'Sending…' : 'Send inquiry'}
             </button>
             <p className="text-xs leading-relaxed text-[#5E503F]">Your name, email and message are used to respond to this inquiry.</p>

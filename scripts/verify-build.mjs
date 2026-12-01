@@ -47,4 +47,7 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 for (const work of artworks) assert(sitemap.includes(`/work/${work.id}`), `Missing sitemap entry: ${work.id}`);
 const about = await readFile('dist/about.html', 'utf8');
 assert(about.includes(artistInfo.portraitUrl), 'Bio page preview must use the artist portrait.');
+const notFound = await readFile('dist/404.html', 'utf8');
+assert(notFound.includes('content="noindex,follow" data-indexable="false"'), 'Missing noindex error page.');
+assert(!sitemap.includes('/404'), 'Error page must not appear in the sitemap.');
 console.log(`Verified ${artworks.length} artworks, ${images.size} image families, and deployment headers.`);

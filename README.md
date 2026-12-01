@@ -23,7 +23,7 @@ Automated and browser verification uses mocked email; real delivery/replies rema
 
 ## Hosting and metadata
 
-wrangler.jsonc prepares Cloudflare Workers Static Assets, SPA fallback, clean HTML routes and /api routing. public/_headers carries security/cache headers for static responses. vercel.json is retained for the existing staging deployment; Vercel Hobby has commercial-use restrictions and the new inquiry API targets Cloudflare.
+wrangler.jsonc prepares Cloudflare Workers Static Assets, clean HTML routes, a custom HTTP 404 page and /api routing. public/_headers carries security/cache headers for static responses. vercel.json uses clean URLs for the existing staging deployment, so each generated page serves its own metadata instead of the homepage shell. Vercel Hobby has commercial-use restrictions and the inquiry API targets Cloudflare.
 
 Set SITE_URL to the final HTTPS origin (for example https://example.com) in the build environment. Build generates individual artwork/about/gallery HTML previews, canonical URLs, sitemap.xml and robots.txt. Without SITE_URL, preview builds are noindex and use the recorded staging origin for preview metadata. Do not publish production with that default.
 

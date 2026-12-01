@@ -173,7 +173,7 @@ export const RoomView: React.FC<Props> = ({ work }) => {
         </text>
       </svg>
 
-      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#8C7E6D] leading-relaxed">
+      <p className="mt-4 text-[10px] uppercase tracking-widest text-[#756654] leading-relaxed">
         Shown to scale · 9 ft wall · figure 5 ft 6 in · hung at 57 in centre
       </p>
     </div>

@@ -39,7 +39,7 @@ export const Home: React.FC = () => {
         The only overlay is a bottom scrim, so the caption stays legible without
         washing out the image.
       */}
-      <section className="on-dark relative h-[calc(100vh-5rem)] min-h-[420px] bg-[#2D2926] overflow-hidden">
+      <section className="home-hero on-dark relative min-h-[420px] bg-[#2D2926] overflow-hidden">
         {/*
           Every frame is a permanent layer, crossfaded with a CSS opacity
           transition. Mount/unmount crossfades (AnimatePresence) proved fragile
@@ -123,7 +123,7 @@ export const Home: React.FC = () => {
       {/* Featured Works */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="flex justify-between items-end mb-16 border-b border-[#E5E1DA] pb-4">
-          <h2 className="text-[10px] uppercase tracking-widest font-bold text-[#8C7E6D]">Featured Works</h2>
+          <h2 className="text-[10px] uppercase tracking-widest font-bold text-[#756654]">Featured Works</h2>
           <NavLink to="/gallery" className="text-[10px] uppercase tracking-widest font-bold opacity-60 hover:opacity-100 transition-opacity hidden sm:block">
             View All &rarr;
           </NavLink>

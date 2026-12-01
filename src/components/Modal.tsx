@@ -91,12 +91,12 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, title, children }) => 
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[#F7F5F2] border border-[#E5E1DA] p-8 z-[70] shadow-sm max-h-[90vh] overflow-y-auto"
+            className="inquiry-dialog fixed left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-md bg-[#F7F5F2] border border-[#E5E1DA] p-6 sm:p-8 z-[70] shadow-sm overflow-y-auto overscroll-contain"
           >
             <div className="flex justify-between items-center mb-6 border-b border-[#E5E1DA] pb-4">
               <h2
                 id={titleId}
-                className="text-[10px] uppercase tracking-widest font-bold text-[#8C7E6D]"
+                className="text-[10px] uppercase tracking-widest font-bold text-[#756654]"
               >
                 {title}
               </h2>
@@ -104,7 +104,7 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, title, children }) => 
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="p-2 -mr-2 hover:bg-[#EAE7E1] transition-colors text-[#5E503F]"
+                className="w-11 h-11 flex items-center justify-center -mr-2 hover:bg-[#EAE7E1] transition-colors text-[#5E503F]"
               >
                 <X className="w-4 h-4" />
               </button>

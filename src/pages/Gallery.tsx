@@ -20,16 +20,20 @@ export const Gallery: React.FC = () => {
         <h1 className="text-4xl md:text-5xl font-serif italic text-[#2D2926] mb-8">Works</h1>
         <div className="flex flex-wrap gap-4 md:gap-10 text-[10px] uppercase tracking-widest font-medium opacity-70">
           <button 
+            type="button"
+            aria-pressed={filter === 'all'}
             onClick={() => setFilter('all')}
-            className={`hover:opacity-100 transition-opacity ${filter === 'all' ? 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]' : ''}`}
+            className={`min-h-11 min-w-11 text-left hover:opacity-100 transition-opacity ${filter === 'all' ? 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]' : ''}`}
           >
             All
           </button>
           {collections.map(coll => (
             <button 
               key={coll.id}
+              type="button"
+              aria-pressed={filter === coll.id}
               onClick={() => setFilter(coll.id)}
-              className={`hover:opacity-100 transition-opacity text-left ${filter === coll.id ? 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]' : ''}`}
+              className={`min-h-11 min-w-11 hover:opacity-100 transition-opacity text-left ${filter === coll.id ? 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]' : ''}`}
             >
               {coll.title}
             </button>
@@ -44,7 +48,7 @@ export const Gallery: React.FC = () => {
       </div>
       
       {filteredWorks.length === 0 && (
-        <div className="text-center text-[#8C7E6D] py-20 font-serif italic">
+        <div className="text-center text-[#756654] py-20 font-serif italic">
           {filter === 'available-works'
             ? 'No works are currently available.'
             : 'No works in this collection.'}

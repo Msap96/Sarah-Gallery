@@ -52,6 +52,103 @@
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 }
 
+:root {
+  --site-header-height: calc(5rem + env(safe-area-inset-top, 0px) + 1px);
+}
+
+html {
+  background-color: #f7f5f2;
+  scroll-padding-top: calc(var(--site-header-height) + 1rem);
+}
+
+body {
+  background-color: #f7f5f2;
+}
+
+.site-shell {
+  min-height: 100svh;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Keep a solid surface behind the iPhone status bar as Safari's chrome moves.
+   A filtered header also traps fixed descendants, collapsing the menu scrim. */
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  background-color: #f7f5f2;
+}
+
+.site-header-inner {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .site-header-inner {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header-inner {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.site-main {
+  padding-top: var(--site-header-height);
+}
+
+.mobile-menu-backdrop {
+  top: var(--site-header-height);
+  touch-action: none;
+}
+
+.mobile-menu-panel {
+  max-height: calc(100vh - var(--site-header-height));
+  max-height: calc(100dvh - var(--site-header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.home-hero {
+  height: calc(100vh - var(--site-header-height));
+  height: calc(100svh - var(--site-header-height));
+}
+
+.site-footer {
+  min-height: calc(5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.inquiry-dialog {
+  width: calc(100% - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  top: calc(50% + (max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px))) / 2);
+  max-height: calc(100vh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+  max-height: calc(100dvh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)));
+}
+
+.artwork-stage {
+  min-height: calc(100vh - var(--site-header-height));
+  min-height: calc(100svh - var(--site-header-height));
+}
+
+.artwork-photo {
+  width: auto;
+  height: auto;
+  max-height: max(14rem, calc(100vh - var(--site-header-height) - 8.5rem));
+  max-height: max(14rem, calc(100svh - var(--site-header-height) - 8.5rem));
+}
+
+@media (min-width: 768px) {
+  .artwork-photo {
+    max-height: max(14rem, calc(100vh - var(--site-header-height) - 12.5rem));
+    max-height: max(14rem, calc(100svh - var(--site-header-height) - 12.5rem));
+  }
+}
+
 /*
   <picture> generates a box that breaks max-height/flex containment for the
   <img> inside it. display:contents removes that box so the image lays out as

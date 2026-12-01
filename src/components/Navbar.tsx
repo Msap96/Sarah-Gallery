@@ -37,15 +37,17 @@ export const Navbar: React.FC = () => {
   }, [menuOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-[#F7F5F2]/90 backdrop-blur-md border-b border-[#E5E1DA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="site-header fixed top-0 inset-x-0 z-50 border-b border-[#E5E1DA]">
+      <div className="site-header-inner max-w-7xl mx-auto">
         <div className="flex justify-between items-center h-20">
           <NavLink
             to="/"
@@ -67,7 +69,7 @@ export const Navbar: React.FC = () => {
           <button
             ref={toggleRef}
             type="button"
-            className="sm:hidden p-2 -mr-2 text-[#2D2926] hover:opacity-70 transition-opacity"
+            className="sm:hidden w-11 h-11 flex items-center justify-center -mr-2 text-[#2D2926] hover:opacity-70 transition-opacity"
             onClick={() => setMenuOpen(prev => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
@@ -87,9 +89,10 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 top-20 bg-black/20 backdrop-blur-[2px] sm:hidden"
-              onClick={() => setMenuOpen(false)}
+              className="mobile-menu-backdrop fixed inset-0 bg-black/20 backdrop-blur-[2px] sm:hidden"
+              onClick={() => { setMenuOpen(false); toggleRef.current?.focus(); }}
               aria-label="Close menu"
+              tabIndex={-1}
             />
             <motion.nav
               ref={menuRef}
@@ -99,19 +102,19 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="sm:hidden absolute top-full left-0 right-0 bg-[#F7F5F2] border-b border-[#E5E1DA] shadow-sm"
+              className="mobile-menu-panel sm:hidden absolute top-full left-0 right-0 bg-[#F7F5F2] border-b border-[#E5E1DA] shadow-sm"
             >
-              <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-6 text-xs uppercase tracking-widest font-medium">
+              <div className="site-header-inner max-w-7xl mx-auto py-4 flex flex-col gap-2 text-xs uppercase tracking-widest font-medium">
                 <NavLink
                   to="/gallery"
-                  className={navLinkClass}
+                  className={props => `${navLinkClass(props)} min-h-11 flex items-center`}
                   onClick={() => setMenuOpen(false)}
                 >
                   Portfolio
                 </NavLink>
                 <NavLink
                   to="/about"
-                  className={navLinkClass}
+                  className={props => `${navLinkClass(props)} min-h-11 flex items-center`}
                   onClick={() => setMenuOpen(false)}
                 >
                   Bio

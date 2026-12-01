@@ -2,7 +2,7 @@
 
 Updated December 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
 
-Current position: four preparation tasks implemented, tested and pushed to GitHub main. GitHub validation passed for website revision 74f9785, and the existing Vercel integration refreshed https://sarah-gallery.vercel.app/. Deployed gallery/artwork navigation, missing-page screen, security headers and preview robots rules were verified. Cloudflare is not logged in. Live email delivery and Sarah's private content editor remain unfinished.
+Current position: gallery source is on GitHub main and https://sarah-gallery.vercel.app/ is the existing staging site. The December 1 mobile/readiness audit is tracked in section 6. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
 
 ## Working agreement
 
@@ -53,7 +53,7 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [x] Configurable final URL, sitemap, social previews and page titles.
 - [x] Define private editor acceptance: upload, image processing, drafts, preview, publish, sold status and backup/restore.
 - [x] Show whole photos; restrict scale preview to verified photos/dimensions; remove unconfirmed shipping claim.
-- [ ] Implement authenticated editor after ownership/backend decision — awaiting Sarah's answers.
+- [ ] Implement authenticated editor after gallery launch and ownership/backend decision — explicitly deferred by Marc.
 
 ## 5. Sarah approval and public launch — WAITING
 
@@ -66,7 +66,25 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [ ] Real delivery/replies, final-domain headers/routes/previews, Instagram on a real phone.
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 
+## 6. December 1 mobile and readiness audit — IN PROGRESS
+
+- [x] Header: opaque surface, iPhone safe-area spacing and matching content offset; browser toolbar-aware hero height.
+- [x] Mobile menu: fix zero-height backdrop caused by header filtering; outside tap, scroll lock and 44px controls checked at 390px.
+- [x] Patch dependency advisories and rerun full checks — zero reported vulnerabilities; eight automated tests pass; Worker dry-run passes.
+- [x] Improve mobile dialog/input and gallery controls: 44px targets, 16px fields, safe-area-aware scrollable dialog and selected-filter semantics.
+- [x] Improve muted text contrast: small labels 3.63:1 → 5.10:1; footer/status text 2.30:1 → 5.10:1 against the page background. This is not a complete accessibility certification.
+- [x] Prepare direct-link metadata routing and real HTTP 404 responses; verify 12 page routes and missing-page responses in the actual local Worker.
+- [x] Check all nine artwork routes, three bio photos, four available works, keyboard controls and 320×568 / 390×844 / 844×390 / 1280×800 layouts.
+- [x] Fix tall-artwork overlap with Back to Gallery on small phones; preserve image proportions and reserve navigation space.
+- [ ] Publish tested fixes and verify deployed routes/headers.
+- [ ] Repeat Safari toolbar collapse/scroll test on Marc's physical iPhone — browser resizing cannot reproduce Safari's status bar.
+
 ## Validation log
+
+- December 1 readiness audit: npm run check passes (build, strict TypeScript, existing inquiry/metadata tests and nine-artwork/thirteen-image validation). Compatible updates: React Router 8.5.3, Sharp 0.35.5, Vite 8.4.0, Wrangler 4.170.0; npm audit reports zero vulnerabilities after six flagged packages were patched. Worker packaging passes.
+- December 1 mobile evidence: the filtered header caused its fixed menu backdrop to have height 0px; removing the filter restores a 763px backdrop at a 390×844 viewport. Header now has an opaque surface, explicit safe-area padding and a shared height for page/hero offsets. After scrolling, its top stays at 0 and hit testing confirms it covers the page. Notch/status-bar behavior still requires a physical iPhone check. Implementation follows [WebKit safe-area guidance](https://webkit.org/blog/7929/designing-websites-for-iphone-x/).
+- December 1 functional evidence: all artwork routes render the expected titles and availability controls; gallery filtering returns four available works. Dialog validation, Tab/Shift-Tab wrap, Escape/focus restoration, short-landscape scrolling and retention after a real local 503 pass. The Worker had no email credentials; no real email was sent. Native iPhone keyboard/toolbar behavior and live inbox delivery are not verified here.
+- December 1 routing evidence: the deployed /about response originally contained homepage title/canonical/image despite the client-side page looking correct. Clean HTML routing replaces the catch-all homepage rewrite. A generated noindex 404.html is excluded from the sitemap; all 12 normal routes and both missing-page examples return expected metadata/status codes in the local Worker. Production-origin metadata generation also passes, then the local build was restored to preview/noindex. See [Vercel clean URLs](https://vercel.com/docs/project-configuration/vercel-json#cleanurls) and [Cloudflare custom 404 behavior](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
 
 - December 1 bio photos: added all three supplied photos to the existing responsive-image pipeline. Museum portrait replaces the artwork placeholder; outdoor portraits appear below the bio with full compositions preserved. Added descriptive alternative text, eager main portrait and lazy supporting photos; about-page metadata uses the portrait. npm run check passes for nine artworks and thirteen image families. Browser checks at desktop and 390px phone width confirm all three photos load, native proportions are preserved, no horizontal overflow and no console errors. Existing hosting/email/editor launch gates are unchanged.
 

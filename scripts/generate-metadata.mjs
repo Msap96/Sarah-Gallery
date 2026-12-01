@@ -13,14 +13,15 @@ const template = (await readFile('dist/index.html', 'utf8'))
   .replace(/<meta\s+(?:property="og:[^"]*"|name="(?:twitter:[^"]*|robots)")[\s\S]*?>/g, '')
   .replace(/<link\s+rel="canonical"[^>]*>/g, '');
 const routes = ['/', '/gallery', '/about', ...artworks.map(a => `/work/${a.id}`)];
-for (const route of routes) {
+for (const route of [...routes, '/404']) {
   const meta = pageMetadata(route, artworks, artistInfo);
+  const indexable = Boolean(configured && meta.known);
   const image = new URL(meta.image, origin).href;
   const size = generatedImages[meta.image];
   const url = new URL(route, origin).href;
   const tags = [
     `<link rel="canonical" href="${escape(url)}" />`,
-    `<meta name="robots" content="${configured ? 'index,follow' : 'noindex,follow'}" data-indexable="${Boolean(configured)}" />`,
+    `<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,follow'}" data-indexable="${indexable}" />`,
     ...Object.entries({ 'og:type': 'website', 'og:site_name': artistInfo.name, 'og:title': meta.title, 'og:description': meta.description, 'og:url': url, 'og:image': image,
       'og:image:width': size?.width, 'og:image:height': size?.height, 'og:image:alt': meta.title }).filter(([, v]) => v !== undefined).map(([k, v]) => `<meta property="${k}" content="${escape(v)}" />`),
     ...Object.entries({ 'twitter:card': 'summary_large_image', 'twitter:title': meta.title, 'twitter:description': meta.description, 'twitter:image': image }).map(([k, v]) => `<meta name="${k}" content="${escape(v)}" />`),
