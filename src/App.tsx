@@ -19,7 +19,9 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    document.body.scrollTo(0, 0);
     window.scrollTo(0, 0);
+    document.body.focus({ preventScroll: true });
   }, [pathname]);
 
   return null;

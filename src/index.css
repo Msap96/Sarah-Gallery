@@ -57,12 +57,34 @@
 }
 
 html {
+  height: 100%;
+  overflow: hidden;
   background-color: #f7f5f2;
   scroll-padding-top: calc(var(--site-header-height) + 1rem);
 }
 
 body {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+  scroll-padding-top: calc(var(--site-header-height) + 1rem);
   background-color: #f7f5f2;
+}
+
+/* Safari's translucent browser chrome can expose scrolled document pixels
+   above a fixed header. Keep the document stationary and clip page scrolling
+   inside the viewport-sized body. Menu/dialog locks already target the body. */
+@media print {
+  html,
+  body {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
 }
 
 .site-shell {
@@ -183,7 +205,7 @@ picture {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 40;
   pointer-events: none;
   opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");

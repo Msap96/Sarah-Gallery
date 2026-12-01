@@ -13,6 +13,8 @@ Use Node 24 (engines support Node 24–26), then npm ci.
 
 CI runs npm ci, npm run check, and Worker dry-run on push/PR. Generated public/artworks and dist are ignored. All original photos, fonts, source components and generation scripts are committed. The first cold image build takes several minutes.
 
+Page scrolling is contained in the viewport-sized body to avoid Safari status-bar bleed. Route changes reset and focus that scroll surface; menu/dialog scroll locks must continue targeting the body. The document remains stationary, the grain effect sits below the header, and print styles release the containment. Final status-bar behavior requires an actual iPhone check.
+
 ## Inquiries
 
 The available-work page submits one name/email/message form to POST /api/inquiry. The Worker validates the catalogue entry and fields, checks same origin, discards honeypot submissions, applies five requests/minute per IP, and sends via Resend with the visitor as reply-to. Success requires a provider receipt; failures retain form input. No checkout or shipping-address collection is implemented.

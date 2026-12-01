@@ -66,7 +66,7 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [ ] Real delivery/replies, final-domain headers/routes/previews, Instagram on a real phone.
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 
-## 6. December 1 mobile and readiness audit — FIXES VERIFIED ON STAGING; IPHONE RECHECK PENDING
+## 6. December 1 mobile and readiness audit — IPHONE STATUS-BAR FOLLOW-UP IN PROGRESS
 
 - [x] Header: opaque surface, iPhone safe-area spacing and matching content offset; browser toolbar-aware hero height.
 - [x] Mobile menu: fix zero-height backdrop caused by header filtering; outside tap, scroll lock and 44px controls checked at 390px.
@@ -77,9 +77,14 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [x] Check all nine artwork routes, three bio photos, four available works, keyboard controls and 320×568 / 390×844 / 844×390 / 1280×800 layouts.
 - [x] Fix tall-artwork overlap with Back to Gallery on small phones; preserve image proportions and reserve navigation space.
 - [x] Publish tested fixes and verify deployed routes/headers — implementation 95b7d59; GitHub validation and Vercel deployment succeeded.
-- [ ] Repeat Safari toolbar collapse/scroll test on Marc's physical iPhone — browser resizing cannot reproduce Safari's status bar.
+- [ ] Resolve status-bar bleed on Marc's iPhone running iOS 27.2.1 — physical recheck reproduced it after the initial safe-area change; browser resizing did not reproduce Safari's chrome.
+- [x] Verify contained page scrolling, route scroll resets, keyboard scrolling, menu/dialog locks and footer reachability locally.
+- [ ] Publish the contained-scroll follow-up and verify the deployed scroll structure.
 
 ## Validation log
+
+- December 1 physical feedback: Marc's iPhone running iOS 27.2.1 still shows artwork behind the clock/battery above the header. The initial safe-area change did not resolve this device-level behavior; prior desktop/responsive checks were insufficient to confirm it. Follow-up contains scrolling in a viewport-sized body, leaves the document stationary and places the decorative grain below the header. Route scroll reset now targets the actual scroller. Native pull-to-refresh/status-bar tap-to-top behavior can differ with contained scrolling; real-device confirmation remains required. Background-extension behavior is documented by a [WebKit engineer](https://bugs.webkit.org/show_bug.cgi?id=301756#c2), and related navigation regressions are tracked in [WebKit 305546](https://bugs.webkit.org/show_bug.cgi?id=305546). These sources support the mechanism, not a claim of an exact iOS 27.2.1 reproduction here.
+- December 1 contained-scroll local verification: Page Down/End scroll the focusable body while window.scrollY stays 0. At 320×568, 844×390 and 1280×800 the footer is reachable, the header remains at top 0 and horizontal overflow is absent. SPA links and browser Back reset body scrolling to 0. Menu and dialog keyboard checks leave body scroll unchanged while locked, restore overflow afterwards, and restore dialog-trigger focus. Print styles release the fixed-body layout. Physical iOS 27.2.1 status-bar, keyboard and browser-gesture behavior remain pending.
 
 - December 1 remote audit verification: implementation 95b7d59 passed [GitHub validation](https://github.com/Msap96/Sarah-Gallery/actions/runs/46691490534) in 3m34s and Vercel deployment completed successfully. Public HTTP checks verify all 12 normal routes, artwork/bio-specific previews and canonical URLs, security headers, preview robots rules, and two custom 404 responses. Live 390px browser check confirms the scrolled header remains opaque at top 0, covers the page, and has no filter; the menu backdrop is 763px high with 44px links. No unexpected browser console errors. Physical Safari status-bar/toolbar behavior remains unverified until Marc rechecks his iPhone.
 
