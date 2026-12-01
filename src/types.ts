@@ -1,3 +1,10 @@
+export interface ArtworkPhoto {
+  imageUrl: string;
+  alt: string;
+  label: string;
+  kind: 'detail' | 'wall';
+}
+
 export interface Artwork {
   id: string;
   title: string;
@@ -14,7 +21,7 @@ export interface Artwork {
   dimensions?: string;
   price: number;
   imageUrl: string;
-  additionalImageUrls?: string[];
+  photos?: ArtworkPhoto[];
   /**
    * Optional grouping id, matching a Collection.id. Unset today: the Works
    * filter selects "Available Works" by status, not by collection. Set this

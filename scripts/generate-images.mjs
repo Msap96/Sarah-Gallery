@@ -64,9 +64,11 @@ async function main() {
     const src = path.join(MASTERS, file);
     const meta = await sharp(src).metadata();
 
-    // Never upscale: a 1152px-wide master should not emit a 1600px variant.
+    // Never upscale. Keep a near-full-size variant for the viewer when the
+    // source falls far above the last standard width (e.g. a 950px detail).
+    const fallbackWidth = Math.min(FALLBACK_WIDTH, meta.width);
     const widths = WIDTHS.filter(w => w <= meta.width);
-    if (widths.length === 0) widths.push(meta.width);
+    if (fallbackWidth > (widths.at(-1) ?? 0) * 1.25) widths.push(fallbackWidth);
 
     const emitted = [];
     let skipped = 0;
@@ -98,7 +100,7 @@ async function main() {
       skipped++;
     } else {
       fb = await sharp(src)
-        .resize({ width: Math.min(FALLBACK_WIDTH, meta.width), withoutEnlargement: true })
+        .resize({ width: fallbackWidth, withoutEnlargement: true })
         .jpeg({ quality: QUALITY.jpeg })
         .toFile(fallbackPath);
     }

@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { useGallery } from '../contexts/GalleryContext';
-import { getArtworkImages } from '../lib/artworkImages';
-import { ArtImage } from '../components/ArtImage';
-import { formatDimensions, hasVerifiedScale } from '../lib/dimensions';
+import { ArtworkMedia } from '../components/ArtworkMedia';
+import { formatDimensions } from '../lib/dimensions';
 import { Modal } from '../components/Modal';
-import { RoomView } from '../components/RoomView';
 import { NotFound } from './NotFound';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
@@ -24,15 +22,10 @@ export const WorkDetail: React.FC = () => {
   const [sending, setSending] = useState(false);
   const [inquiryResult, setInquiryResult] = useState<'idle' | 'success' | 'error'>('idle');
   const [inquiryError, setInquiryError] = useState('');
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [showInRoom, setShowInRoom] = useState(false);
 
   if (!work) {
     return <NotFound />;
   }
-
-  const images = getArtworkImages(work);
-  const activeImage = images[activeImageIndex] ?? work.imageUrl;
 
   const handleInquirySubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -59,95 +52,14 @@ export const WorkDetail: React.FC = () => {
 
   return (
     <div className="flex-grow flex flex-col md:flex-row bg-[#F7F5F2]">
-      <div className="artwork-stage w-full md:w-2/3 bg-[#EAE7E1] flex flex-col items-center p-8 md:p-16 relative">
+      <div className="artwork-stage w-full md:w-2/3 bg-[#EAE7E1] flex flex-col items-center px-5 py-4 sm:px-8 md:py-7 xl:px-14">
         <NavLink
           to="/gallery"
-          className="self-start shrink-0 mb-6 min-h-11 flex items-center text-[10px] font-bold tracking-widest uppercase text-[#756654] hover:text-[#2D2926] transition-colors"
+          className="self-start shrink-0 mb-3 min-h-11 flex items-center text-[10px] font-bold tracking-widest uppercase text-[#756654] hover:text-[#2D2926] transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to gallery
         </NavLink>
-        {showInRoom && hasVerifiedScale(work) ? (
-          <motion.div
-            key="room-view"
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="w-full flex flex-1 items-center justify-center"
-          >
-            <RoomView work={work} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key={activeImage}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="w-full flex flex-1 items-center justify-center"
-          >
-            <ArtImage
-              src={activeImage}
-              alt={work.title}
-              priority
-              fit="contain"
-              sizes="(min-width: 768px) 66vw, 100vw"
-              className="artwork-photo max-w-full object-contain shadow-sm border border-[#E5E1DA]"
-            />
-          </motion.div>
-        )}
-
-        {hasVerifiedScale(work) && (
-          <div className="flex gap-6 mt-6 text-[10px] uppercase tracking-widest font-bold">
-            <button
-              type="button"
-              onClick={() => setShowInRoom(false)}
-              aria-pressed={!showInRoom}
-              className={`transition-opacity hover:opacity-100 ${
-                showInRoom
-                  ? 'opacity-40'
-                  : 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]'
-              }`}
-            >
-              Artwork
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowInRoom(true)}
-              aria-pressed={showInRoom}
-              className={`transition-opacity hover:opacity-100 ${
-                showInRoom
-                  ? 'opacity-100 underline underline-offset-8 decoration-[#8C7E6D]'
-                  : 'opacity-40'
-              }`}
-            >
-              View to Scale
-            </button>
-          </div>
-        )}
-
-        {!showInRoom && images.length > 1 && (
-          <div className="flex gap-3 mt-6">
-            {images.map((url, index) => (
-              <button
-                key={url}
-                type="button"
-                onClick={() => setActiveImageIndex(index)}
-                className={`w-16 h-16 border overflow-hidden transition-opacity ${
-                  index === activeImageIndex
-                    ? 'border-[#2D2926] opacity-100'
-                    : 'border-[#E5E1DA] opacity-60 hover:opacity-100'
-                }`}
-                aria-label={`View image ${index + 1} of ${images.length}`}
-              >
-                <ArtImage
-                  src={url}
-                  alt=""
-                  sizes="64px"
-                  className="w-full h-full object-cover"
-                />
-              </button>
-            ))}
-          </div>
-        )}
+        <ArtworkMedia key={work.id} work={work} />
       </div>
 
       <div className="w-full md:w-1/3 p-8 border-l border-[#E5E1DA] md:p-12 flex flex-col justify-center min-h-[50vh] bg-[#F7F5F2]">

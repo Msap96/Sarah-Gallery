@@ -27,7 +27,15 @@ for (const work of artworks) {
     assert(work.widthIn > 0 && work.heightIn > 0 && image, `Scale preview needs verified size/photo: ${work.id}`);
     assert(Math.abs(image.width / image.height / (work.widthIn / work.heightIn) - 1) < 0.05, `Scale preview photo must match canvas proportions: ${work.id}`);
   }
-  for (const image of [work.imageUrl, ...(work.additionalImageUrls ?? [])]) images.add(image);
+  images.add(work.imageUrl);
+  const workImages = new Set([work.imageUrl]);
+  for (const photo of work.photos ?? []) {
+    assert(photo.alt.trim() && photo.label.trim(), `Artwork photos need a label and alternative text: ${work.id}`);
+    assert(['detail', 'wall'].includes(photo.kind), `Unknown artwork photo kind: ${work.id}`);
+    assert(!workImages.has(photo.imageUrl), `Duplicate artwork photo: ${work.id}`);
+    workImages.add(photo.imageUrl);
+    images.add(photo.imageUrl);
+  }
 }
 for (const image of images) {
   assert.match(image, /^\/artworks\/[a-z0-9-]+\.jpg$/, `Use a generated artwork photo: ${image}`);

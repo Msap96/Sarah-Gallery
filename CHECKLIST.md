@@ -53,6 +53,7 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [x] Configurable final URL, sitemap, social previews and page titles.
 - [x] Define private editor acceptance: upload, image processing, drafts, preview, publish, sold status and backup/restore.
 - [x] Show whole photos; restrict scale preview to verified photos/dimensions; remove unconfirmed shipping claim.
+- [x] Add full-screen artwork browsing and zoom, two detail views, and two original wall photos. The production build passed and Marc confirmed that the Pond Lady wall photo and New York skyline detail looked good on his iPhone in the HTTPS preview.
 - [ ] Implement authenticated editor after gallery launch and ownership/backend decision — explicitly deferred by Marc.
 
 ## 5. Sarah approval and public launch — WAITING

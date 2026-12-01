@@ -12,6 +12,15 @@ export interface GeneratedImage {
 }
 
 export const generatedImages: Record<string, GeneratedImage> = {
+  "/artworks/art-01-skyline-detail.jpg": {
+    "width": 950,
+    "height": 683,
+    "widths": [
+      480,
+      950
+    ],
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JbACdMoRwHuAt/8B4wb8KXrlkCADeFJijatR6p3UXe6XllU+q4eItBea4bXNYjPsJsgns9wv7xuTEoBmog7acxgBTh9VBrUr/7PmTzkJNnuMRrLWxh4+iTwAAAA=="
+  },
   "/artworks/art-01.jpg": {
     "width": 1600,
     "height": 1067,
@@ -47,7 +56,8 @@ export const generatedImages: Record<string, GeneratedImage> = {
     "height": 1799,
     "widths": [
       480,
-      960
+      960,
+      1440
     ],
     "blur": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAADQBgCdASoUABkAPu1gq1AppSOisBgIATAdiWwAsR7jgP80CGe8fI10ImCW3GYC9PHTzt80hWpk9aXvpEDoyAAA/hqhtSdv/eE/X12kvw7U7/XKmjvFwF82N9QukIUG/P4RzgS3V45TlbIjnAv5ocaYVnOZ/cXOfayXJgJ9n4CA9Q13xzY60GZ6zJlpLhX5jaApiTPU6bVNxDS81LeR28qCp/v5gCgY7NpoQtRLNjqzpoh7Klkx2Sr6pRioPBWFNGk1kj1u0fItTlbH7JM4mdn8FV8rUQzKAXLC8ZnTDb4Aw5qMJNqlKMuhj3bd98VGh4k16JJK1uneNEAA"
   },
@@ -60,6 +70,15 @@ export const generatedImages: Record<string, GeneratedImage> = {
     ],
     "blur": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBgCdASoUACQAPu1urFGppiQipWzJMB2JQBlaraCj8X7L6vqnLEkt8cViidXggvu5AWpVjbDBkcosAP7zcCg7ocN8pPiev1yHoNpv+iioWwf5YR9XQLQFNU2C0cNUwvbV7ilD4TpsIdAjuGYqD9n5STlCL6egDRdf7AKNlOXHExQbs6r5BB04plFFg9jPuSsjG9q7r2+eX9G1y1I8aAkKc3pWsKAMHt+12teFWo2G/EFI1dxQpPvCGSCp6/ykGNaxVbBEIaRozWAmzvd/Oop1UdUWboAA"
   },
+  "/artworks/img-6996-artwork.jpg": {
+    "width": 991,
+    "height": 991,
+    "widths": [
+      480,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASoUABQAPu1usFIppiSiqAgBMB2JbACdMoR+MNNvMwEs8+k95Vr8pVru0iQkIgUdWgAA/qZTzdAG+9SZhd7A4vmMgSsujt340l+HPe4DYsG05HVROJxILbi+dH/RB8+O8yl81is7DcdLeeLbJtUbYxeGSXJlU0y8pmPkTn0CJGHIVe8Kvd1f40uSvYAlEy/+ZDg/KvcK5Sj8WOjEjve4Q1u2KqwJYZc2GxK1V3NRftwePNnTz8H+ygIYBGMt+9wA"
+  },
   "/artworks/img-6996.jpg": {
     "width": 1152,
     "height": 2048,
@@ -68,6 +87,15 @@ export const generatedImages: Record<string, GeneratedImage> = {
       960
     ],
     "blur": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASoUACQAPu1gq0+ppSOjMBVaqTAdiWgAt80LwJ0icASkGZKbJJT1JiabZjz8ajGb1BAA/ucVEzn+ZT6w76BPyiwTsM3y4elN3xm82Y9L2AwauFfBQOxe5opVl5drmyXmwXCCMgwfICjynOVGxHvn82jfdwp01fHBj+KJ4/rI9zJnupuiSYEe3r9UvzXJsi2XurmfwWmC4u9nxutPEexBnUt1Q6UmwEXIrYOFXEG1UR8WfVYNMecXOyh7ROiOYAAA"
+  },
+  "/artworks/img-7038-artwork.jpg": {
+    "width": 824,
+    "height": 1188,
+    "widths": [
+      480,
+      824
+    ],
+    "blur": "data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABQBgCdASoUAB0APu1mqk2ppaQiMAgBMB2JZgCdEf/qXA4BdNrNgJNCF7ymhFx+NCabpChxTtaQCZkKCAD+t/vPnr+eEjOQXQB/DzmRPePoRi3YFpkMapm4P0mJlc17dFTYO+0ibDwI2t8s0YCFmvF9pNU6qmz8oduHmUlZbdR+VMK/Bv9i4AmZYAer9e3byNBO5MLvSqVZ5NrOP0bLDlthfi8nqsIr5CfVTNotQ5ofMpgVfi70iYkUxKkr5TN16B+hX7k0ilnSa5bvTduwn4pKFgYufrHcpsVdUvaXYXFkYQ1GJoA8gTxrIFz1qskSidM8L8sfXUvDt1v00AA="
   },
   "/artworks/img-7038.jpg": {
     "width": 1152,
