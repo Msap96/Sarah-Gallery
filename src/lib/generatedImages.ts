@@ -107,5 +107,35 @@ export const generatedImages: Record<string, GeneratedImage> = {
       1600
     ],
     "blur": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAQBQCdASoUABkAPu1sq1EppaOiqAqpMB2JbACdMxL8CdFgaYJGOavf9yhiWF68zaNgAP5px9s8PvGLCG9KYyuxOzkRESsAkimmBQRbJh6SXAP1AUSsdkmM2E/W1u+EaHYmGDHO+szyZapD/kMoKWFV5u48WM62H0lYqt7SxoyXYQZAy95LdfgOORYL0+X5feRn5fqIrpiNZCK7reaMkUrfKdc358j1uoMOnpGLoDtKQERcqpzdoW9d4HPzW4B1aNhTODMR7B9MK/Othv1D2+48M1urgAAA"
+  },
+  "/artworks/sarah-bio-museum.jpg": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAADwBQCdASoUABsAPu1grFAppSQisBgIATAdiWYAnTLVQCAWAc7dUvMeVb7m+QfcOUqIpF8Wci2bAAD+kWizHV6EJPyiLEu8XWsZxj0ZNt1pVUmqJerV3LNwpR+CT8dk9RVP0qDFF6F+jextk0BmqDXdesGVNyUCjY4OiG3CoVWHiYUWYRD+Kb/iGW1rQ+TgrTSHE/Uja5C2T4ox37ijKxzxiEJP8km2rzKYIAdocFNa4LKQLnTzZNMzuIZe2gTQP3DgstrdoiP9OTIg6G/QykUA/gH9pVy5EgDabqHHSSX70UgXf8WkAAAA"
+  },
+  "/artworks/sarah-bio-portrait.jpg": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgA8BQ+JB0SzYyAAD+fpRD0siBM9x1vEwlgEII2MXHSQKtRe6w1VhzZYzByryJpX1erHdkEdfPU74i9tO0Zl0NGN2dQ5N0e5Gf0+MapzUNd3tIoc+lStpvGNwA"
+  },
+  "/artworks/sarah-bio-soft-focus.jpg": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdMoADU1d3tAKzviVFEIAA/uQ/kOXExXCbS9v/Z2opSt83sZeTtpcONu/8h7h4lsf2bV0jiUKh4iBRriGtN+8ysxRUgSdZlMdCh4J/pQQUYN/dqT3tMzjVI4eYm13c/5IAAAA="
   }
 };

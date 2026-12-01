@@ -44,4 +44,6 @@ export interface ArtistInfo {
     facebook?: string;
   };
   portraitUrl: string;
+  portraitAlt?: string;
+  bioPhotos?: { imageUrl: string; alt: string }[];
 }

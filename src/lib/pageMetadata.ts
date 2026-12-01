@@ -11,5 +11,5 @@ export function pageMetadata(pathname: string, artworks: Artwork[], artist: Arti
   const description = work ? `${work.title} by ${artist.name}. ${work.medium}, ${formatDimensions(work)}, ${work.year}.`
     : path === '/about' ? artist.bio
     : `Original paintings by ${artist.name}. Browse available works, view details, and inquire about acquisition.`;
-  return { title, description, path, image: work?.imageUrl ?? artworks.find(a => a.featured)?.imageUrl ?? artist.portraitUrl, known: Boolean(work || ['/', '/gallery', '/about'].includes(path)) };
+  return { title, description, path, image: path === '/about' ? artist.portraitUrl : work?.imageUrl ?? artworks.find(a => a.featured)?.imageUrl ?? artist.portraitUrl, known: Boolean(work || ['/', '/gallery', '/about'].includes(path)) };
 }

@@ -1,6 +1,6 @@
 # Sarah Gallery — Launch checklist and progress
 
-Updated October 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
+Updated December 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
 
 Current position: four preparation tasks implemented, tested and pushed to GitHub main. GitHub validation passed for website revision 74f9785, and the existing Vercel integration refreshed https://sarah-gallery.vercel.app/. Deployed gallery/artwork navigation, missing-page screen, security headers and preview robots rules were verified. Cloudflare is not logged in. Live email delivery and Sarah's private content editor remain unfinished.
 
@@ -58,7 +58,8 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 ## 5. Sarah approval and public launch — WAITING
 
 - [ ] Confirm artwork details, missing title/size/support, prices and availability.
-- [ ] Approve photos/portrait, bio and shipping claims.
+- [x] Receive Sarah's selected bio photos — three supplied December 1.
+- [ ] Review bio-photo arrangement, approve bio copy, artwork photography and shipping claims.
 - [ ] Confirm inbox/domain/accounts/editors/cost ceiling.
 - [ ] Connect the selected Cloudflare account and verified email provider; set final SITE_URL and secrets.
 - [ ] Sarah reviews refreshed staging; previous approval refers to the older build.
@@ -66,6 +67,8 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 
 ## Validation log
+
+- December 1 bio photos: added all three supplied photos to the existing responsive-image pipeline. Museum portrait replaces the artwork placeholder; outdoor portraits appear below the bio with full compositions preserved. Added descriptive alternative text, eager main portrait and lazy supporting photos; about-page metadata uses the portrait. npm run check passes for nine artworks and thirteen image families. Browser checks at desktop and 390px phone width confirm all three photos load, native proportions are preserved, no horizontal overflow and no console errors. Existing hosting/email/editor launch gates are unchanged.
 
 - October 1 audit: local build/typecheck, original-image regeneration and artwork routes pass. Inherited functionality, not new remediation.
 

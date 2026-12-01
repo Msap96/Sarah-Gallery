@@ -133,5 +133,16 @@ export const artistInfo: ArtistInfo = {
   socials: {
     instagram: 'https://instagram.com/artsandiaa',
   },
-  portraitUrl: '/artworks/img-9435.jpg',
+  portraitUrl: '/artworks/sarah-bio-museum.jpg',
+  portraitAlt: 'Sarah Sandia seated in a museum garden',
+  bioPhotos: [
+    {
+      imageUrl: '/artworks/sarah-bio-portrait.jpg',
+      alt: 'Sarah Sandia outdoors in the sunlight',
+    },
+    {
+      imageUrl: '/artworks/sarah-bio-soft-focus.jpg',
+      alt: 'A soft-focus outdoor portrait of Sarah Sandia',
+    },
+  ],
 };

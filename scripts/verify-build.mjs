@@ -6,6 +6,10 @@ import { generatedImages } from '../src/lib/generatedImages.ts';
 const ids = new Set();
 const collectionsById = new Set(collections.map(c => c.id));
 const images = new Set([artistInfo.portraitUrl]);
+for (const photo of artistInfo.bioPhotos ?? []) {
+  assert(photo.alt.trim(), 'Bio photos need descriptive alternative text.');
+  images.add(photo.imageUrl);
+}
 for (const work of artworks) {
   assert.match(work.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Artwork ids must be URL-safe.');
   assert(!ids.has(work.id), `Duplicate artwork id: ${work.id}`);
@@ -41,4 +45,6 @@ for (const work of artworks) {
 }
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 for (const work of artworks) assert(sitemap.includes(`/work/${work.id}`), `Missing sitemap entry: ${work.id}`);
+const about = await readFile('dist/about.html', 'utf8');
+assert(about.includes(artistInfo.portraitUrl), 'Bio page preview must use the artist portrait.');
 console.log(`Verified ${artworks.length} artworks, ${images.size} image families, and deployment headers.`);
