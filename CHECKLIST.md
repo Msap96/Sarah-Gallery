@@ -2,7 +2,7 @@
 
 Updated December 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
 
-Current position: gallery source is on GitHub main and https://sarah-gallery.vercel.app/ is the existing staging site. The December 1 mobile/readiness audit is tracked in section 6. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
+Current position: the December 1 mobile/readiness fixes are pushed and verified on https://sarah-gallery.vercel.app/. Section 6 records evidence and the remaining physical-iPhone check. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
 
 ## Working agreement
 
@@ -66,7 +66,7 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [ ] Real delivery/replies, final-domain headers/routes/previews, Instagram on a real phone.
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 
-## 6. December 1 mobile and readiness audit — IN PROGRESS
+## 6. December 1 mobile and readiness audit — FIXES VERIFIED ON STAGING; IPHONE RECHECK PENDING
 
 - [x] Header: opaque surface, iPhone safe-area spacing and matching content offset; browser toolbar-aware hero height.
 - [x] Mobile menu: fix zero-height backdrop caused by header filtering; outside tap, scroll lock and 44px controls checked at 390px.
@@ -76,10 +76,12 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [x] Prepare direct-link metadata routing and real HTTP 404 responses; verify 12 page routes and missing-page responses in the actual local Worker.
 - [x] Check all nine artwork routes, three bio photos, four available works, keyboard controls and 320×568 / 390×844 / 844×390 / 1280×800 layouts.
 - [x] Fix tall-artwork overlap with Back to Gallery on small phones; preserve image proportions and reserve navigation space.
-- [ ] Publish tested fixes and verify deployed routes/headers.
+- [x] Publish tested fixes and verify deployed routes/headers — implementation 95b7d59; GitHub validation and Vercel deployment succeeded.
 - [ ] Repeat Safari toolbar collapse/scroll test on Marc's physical iPhone — browser resizing cannot reproduce Safari's status bar.
 
 ## Validation log
+
+- December 1 remote audit verification: implementation 95b7d59 passed [GitHub validation](https://github.com/Msap96/Sarah-Gallery/actions/runs/46691490534) in 3m34s and Vercel deployment completed successfully. Public HTTP checks verify all 12 normal routes, artwork/bio-specific previews and canonical URLs, security headers, preview robots rules, and two custom 404 responses. Live 390px browser check confirms the scrolled header remains opaque at top 0, covers the page, and has no filter; the menu backdrop is 763px high with 44px links. No unexpected browser console errors. Physical Safari status-bar/toolbar behavior remains unverified until Marc rechecks his iPhone.
 
 - December 1 readiness audit: npm run check passes (build, strict TypeScript, existing inquiry/metadata tests and nine-artwork/thirteen-image validation). Compatible updates: React Router 8.5.3, Sharp 0.35.5, Vite 8.4.0, Wrangler 4.170.0; npm audit reports zero vulnerabilities after six flagged packages were patched. Worker packaging passes.
 - December 1 mobile evidence: the filtered header caused its fixed menu backdrop to have height 0px; removing the filter restores a 763px backdrop at a 390×844 viewport. Header now has an opaque surface, explicit safe-area padding and a shared height for page/hero offsets. After scrolling, its top stays at 0 and hit testing confirms it covers the page. Notch/status-bar behavior still requires a physical iPhone check. Implementation follows [WebKit safe-area guidance](https://webkit.org/blog/7929/designing-websites-for-iphone-x/).
