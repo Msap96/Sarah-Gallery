@@ -2,7 +2,7 @@
 
 Updated December 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
 
-Current position: the December 1 mobile/readiness fixes are pushed and verified on https://sarah-gallery.vercel.app/. Section 6 records evidence and the remaining physical-iPhone check. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
+Current position: the December 1 mobile/readiness fixes are pushed and verified on https://sarah-gallery.vercel.app/. Marc confirmed the status-bar fix on his physical iPhone running iOS 27.2.1; section 6 records the evidence. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
 
 ## Working agreement
 
@@ -66,7 +66,7 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [ ] Real delivery/replies, final-domain headers/routes/previews, Instagram on a real phone.
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 
-## 6. December 1 mobile and readiness audit — FOLLOW-UP DEPLOYED; IPHONE CONFIRMATION PENDING
+## 6. December 1 mobile and readiness audit — FIXES DEPLOYED; IPHONE STATUS-BAR CONFIRMED
 
 - [x] Header: opaque surface, iPhone safe-area spacing and matching content offset; browser toolbar-aware hero height.
 - [x] Mobile menu: fix zero-height backdrop caused by header filtering; outside tap, scroll lock and 44px controls checked at 390px.
@@ -77,11 +77,13 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 - [x] Check all nine artwork routes, three bio photos, four available works, keyboard controls and 320×568 / 390×844 / 844×390 / 1280×800 layouts.
 - [x] Fix tall-artwork overlap with Back to Gallery on small phones; preserve image proportions and reserve navigation space.
 - [x] Publish tested fixes and verify deployed routes/headers — implementation 95b7d59; GitHub validation and Vercel deployment succeeded.
-- [ ] Resolve status-bar bleed on Marc's iPhone running iOS 27.2.1 — physical recheck reproduced it after the initial safe-area change; browser resizing did not reproduce Safari's chrome.
+- [x] Resolve status-bar bleed on Marc's iPhone running iOS 27.2.1 — Marc confirmed the clock/battery area stays solid after opening the fresh follow-up link and scrolling.
 - [x] Verify contained page scrolling, route scroll resets, keyboard scrolling, menu/dialog locks and footer reachability locally.
 - [x] Publish the contained-scroll follow-up and verify the deployed scroll structure — d7c9985; CI and Vercel deployment succeeded.
 
 ## Validation log
+
+- December 1 physical confirmation: Marc tested the contained-scroll follow-up on his iPhone running iOS 27.2.1 and replied, "Yes, the status-bar area stays solid." This closes the reported status-bar bleed issue. The confirmation covers scrolling/status-bar rendering; it does not establish results for the native keyboard, pull-to-refresh or status-bar tap-to-top gestures.
 
 - December 1 contained-scroll deployment: d7c9985 passed [GitHub validation](https://github.com/Msap96/Sarah-Gallery/actions/runs/46697695880) in 3m10s and Vercel deployment succeeded. Live browser verifies body scrolling at 545px while window.scrollY stays 0, route reset to 0, a fixed opaque header at top 0, grain below the header, and unchanged background scroll while the mobile menu is locked. No browser console errors. A fresh [iOS 27.2.1 test link](https://sarah-gallery.vercel.app/?v=ios2721-scroll2) is provided to Marc; native status-bar confirmation remains pending.
 

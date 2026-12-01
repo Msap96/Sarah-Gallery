@@ -13,7 +13,7 @@ Use Node 24 (engines support Node 24–26), then npm ci.
 
 CI runs npm ci, npm run check, and Worker dry-run on push/PR. Generated public/artworks and dist are ignored. All original photos, fonts, source components and generation scripts are committed. The first cold image build takes several minutes.
 
-Page scrolling is contained in the viewport-sized body to avoid Safari status-bar bleed. Route changes reset and focus that scroll surface; menu/dialog scroll locks must continue targeting the body. The document remains stationary, the grain effect sits below the header, and print styles release the containment. Final status-bar behavior requires an actual iPhone check.
+Page scrolling is contained in the viewport-sized body to avoid Safari status-bar bleed. Route changes reset and focus that scroll surface; menu/dialog scroll locks must continue targeting the body. The document remains stationary, the grain effect sits below the header, and print styles release the containment. Marc confirmed the status-bar fix on his iPhone running iOS 27.2.1 on December 1, 2026; native keyboard and browser gestures were outside that confirmation.
 
 ## Inquiries
 
