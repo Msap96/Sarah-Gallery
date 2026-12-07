@@ -102,12 +102,15 @@ export const WorkDetail: React.FC = () => {
                 Not for Sale
               </button>
             ) : (
-              <button
-                onClick={() => { setInquiryResult('idle'); setIsInquiryModalOpen(true); }}
-                className="w-full min-h-11 py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold"
-              >
-                Inquire about this work
-              </button>
+              <>
+                <button
+                  onClick={() => { setInquiryResult('idle'); setIsInquiryModalOpen(true); }}
+                  className="w-full min-h-11 py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold"
+                >
+                  Inquire about this work
+                </button>
+                <p className="text-xs text-[#756654]">Shipping available upon request</p>
+              </>
             )}
           </div>
         </motion.div>

@@ -1,6 +1,6 @@
 # Sarah Gallery — Launch checklist and progress
 
-Updated December 1, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
+Updated December 6, 2026. Active scope; CHECKLIST.history.md preserves previous notes.
 
 Current position: the December 1 mobile/readiness fixes are pushed and verified on https://sarah-gallery.vercel.app/. Marc confirmed the status-bar fix on his physical iPhone running iOS 27.2.1; section 6 records the evidence. Production hosting/account configuration and real inquiry delivery remain unfinished. The private editor is explicitly deferred until the current gallery is ready.
 
@@ -58,12 +58,14 @@ Scope: one inquiry flow, no address/payment collection; server validation, spam 
 
 ## 5. Sarah approval and public launch — WAITING
 
-- [ ] Confirm artwork details, missing title/size/support, prices and availability.
+- [x] Record Sarah's approval of the artwork info and her updates for Selected Work VII and Flor Primera.
+- [ ] Confirm Selected Work VII is 44 inches wide by 64 inches tall and collect the prices and currency for available works.
 - [x] Receive Sarah's selected bio photos — three supplied December 1.
-- [ ] Review bio-photo arrangement, approve bio copy, artwork photography and shipping claims.
-- [ ] Confirm inbox/domain/accounts/editors/cost ceiling.
+- [x] Add Sarah's supplied bio, confirmed Instagram handle, public email, and shipping wording.
+- [x] Confirm the inquiry inbox and preferred domain name. Sarah chose her Gmail inbox and sarahsandiagallery.com.
+- [ ] Confirm account ownership and budget, then register the domain.
 - [ ] Connect the selected Cloudflare account and verified email provider; set final SITE_URL and secrets.
-- [ ] Sarah reviews refreshed staging; previous approval refers to the older build.
+- [ ] Sarah reviews the bio photos and refreshed staging.
 - [ ] Real delivery/replies, final-domain headers/routes/previews, Instagram on a real phone.
 - [ ] Account handover, rollback/backups/renewal contacts; public launch and Instagram link.
 

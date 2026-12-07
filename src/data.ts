@@ -67,8 +67,7 @@ export const artworks: Artwork[] = [
     id: 'img-5411',
     title: 'Flor Primera',
     year: 2025,
-    // Support material was not recorded for this piece — confirm with Sarah.
-    medium: 'Acrylic and spray paint',
+    medium: 'Acrylic and spray paint on recycled foam board',
     widthIn: 43.5,
     heightIn: 37.5,
     price: 0,
@@ -96,10 +95,11 @@ export const artworks: Artwork[] = [
   },
   {
     id: 'img-7038',
-    // Placeholder title and unknown size — both need real values from Sarah.
     title: 'Selected Work VII',
     year: 2025,
-    medium: 'Oil on canvas',
+    medium: 'Spray paint on vinyl poster',
+    widthIn: 44,
+    heightIn: 64,
     price: 0,
     imageUrl: '/artworks/img-7038-artwork.jpg',
     photos: [{
@@ -151,8 +151,8 @@ export const artworks: Artwork[] = [
 
 export const artistInfo: ArtistInfo = {
   name: 'Sarah Sandia',
-  bio: 'Sarah Sandia is a contemporary artist whose work explores color, memory, and the quiet moments of everyday life. Working primarily in acrylics, she captures scenes with warmth and depth.',
-  email: 'studio@sarahsandia.art',
+  bio: 'Born in Venezuela, Sarah Sandia is a contemporary artist whose work explores color, memory, and the sensitive side of her nature. Working in a variety of mediums, she creates conceptual illustrations, inspired in quiet moments of self-intimacy.',
+  email: 'Sarahsandia@gmail.com',
   socials: {
     instagram: 'https://instagram.com/artsandiaa',
   },
