@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { NavLink, useParams } from 'react-router';
 import { useGallery } from '../contexts/GalleryContext';
 import { ArtworkMedia } from '../components/ArtworkMedia';
@@ -7,6 +7,8 @@ import { Modal } from '../components/Modal';
 import { NotFound } from './NotFound';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
+
+declare const __INQUIRY_FORM_ENABLED__: boolean;
 
 export const WorkDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -22,10 +24,14 @@ export const WorkDetail: React.FC = () => {
   const [sending, setSending] = useState(false);
   const [inquiryResult, setInquiryResult] = useState<'idle' | 'success' | 'error'>('idle');
   const [inquiryError, setInquiryError] = useState('');
+  const submission = useRef<{ body: string; id: string } | null>(null);
 
   if (!work) {
     return <NotFound />;
   }
+
+  const inquiryEmail = `mailto:${artistInfo.email}?subject=${encodeURIComponent(`Artwork inquiry: ${work.title}`)}`;
+  const inquireStyle = 'flex w-full min-h-11 items-center justify-center py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold';
 
   const handleInquirySubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -33,14 +39,17 @@ export const WorkDetail: React.FC = () => {
     setSending(true);
     setInquiryResult('idle');
     try {
+      const body = JSON.stringify({ name, email, message, artworkId: work.id, website });
+      if (submission.current?.body !== body) submission.current = { body, id: crypto.randomUUID() };
       const response = await fetch('/api/inquiry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message, artworkId: work.id, website }),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submission.current.id },
+        body,
         signal: AbortSignal.timeout(15_000),
       });
       const result = await response.json().catch(() => null) as { ok?: boolean; error?: string } | null;
       if (!response.ok || result?.ok !== true) throw new Error(result?.error || 'The inquiry form is temporarily unavailable. Please try again or email the studio.');
+      submission.current = null;
       setInquiryResult('success');
       setName(''); setEmail(''); setMessage(''); setWebsite('');
     } catch (error) {
@@ -76,12 +85,14 @@ export const WorkDetail: React.FC = () => {
               <span className="text-[#756654]">Dimensions</span>
               <span className="text-right">{formatDimensions(work)}</span>
             </div>
-            <div className="flex justify-between border-b border-[#E5E1DA] pb-2">
-              <span className="opacity-40">Price</span>
-              <span className="text-right font-bold">
-                {work.price > 0 ? `$${work.price.toLocaleString()}` : 'Inquire for price'}
-              </span>
-            </div>
+            {(work.price > 0 || work.status === 'available') && (
+              <div className="flex justify-between border-b border-[#E5E1DA] pb-2">
+                <span className="text-[#756654]">Price</span>
+                <span className="text-right font-bold">
+                  {work.price > 0 ? `$${work.price.toLocaleString()}` : 'Inquire for price'}
+                </span>
+              </div>
+            )}
           </div>
 
           {work.description && (
@@ -95,7 +106,7 @@ export const WorkDetail: React.FC = () => {
             <h3 className="text-[10px] uppercase tracking-widest font-bold mb-2 text-[#756654]">Acquisition</h3>
             {work.status === 'sold' ? (
               <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#756654] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
-                Sold Out
+                Sold
               </button>
             ) : work.status === 'not-for-sale' ? (
               <button disabled className="w-full py-3 border border-[#E5E1DA] text-[#756654] cursor-not-allowed uppercase tracking-widest text-[10px] font-bold">
@@ -103,12 +114,16 @@ export const WorkDetail: React.FC = () => {
               </button>
             ) : (
               <>
-                <button
-                  onClick={() => { setInquiryResult('idle'); setIsInquiryModalOpen(true); }}
-                  className="w-full min-h-11 py-3 bg-[#2D2926] text-[#F7F5F2] hover:bg-[#5E503F] transition-colors uppercase tracking-widest text-[10px] font-bold"
-                >
-                  Inquire about this work
-                </button>
+                {__INQUIRY_FORM_ENABLED__ ? (
+                  <button
+                    onClick={() => { setInquiryResult('idle'); setIsInquiryModalOpen(true); }}
+                    className={inquireStyle}
+                  >
+                    Inquire about this work
+                  </button>
+                ) : (
+                  <a href={inquiryEmail} className={inquireStyle}>Email about this work</a>
+                )}
                 <p className="text-xs text-[#756654]">Shipping available upon request</p>
               </>
             )}
@@ -140,7 +155,7 @@ export const WorkDetail: React.FC = () => {
               {sending ? 'Sending…' : 'Send inquiry'}
             </button>
             <p className="text-xs leading-relaxed text-[#5E503F]">Your name, email and message are used to respond to this inquiry.</p>
-            <p className="text-xs">You can also email <a className="underline break-all" href={`mailto:${artistInfo.email}`}>{artistInfo.email}</a>.</p>
+            <p className="text-xs">You can also email <a className="underline break-all" href={inquiryEmail}>{artistInfo.email}</a>.</p>
           </form>
         )}
       </Modal>

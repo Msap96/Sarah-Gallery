@@ -28,6 +28,19 @@ test('valid inquiry uses trusted artwork/sender/recipient and a visitor reply ad
   assert.equal(sent.reply_to, payload.email);
 });
 
+test('passes the same provider key when a visitor retries an inquiry', async () => {
+  const keys = [];
+  const send = async (_url, options) => {
+    keys.push(new Headers(options.headers).get('idempotency-key'));
+    return Response.json({ id: 'email-123' });
+  };
+  const key = 'ef4d4aec-9210-4d65-a1a2-3bc8e7dc4752';
+  for (const id of [key, key, 'invalid']) {
+    assert.equal((await handleInquiry(request(payload, { 'idempotency-key': id }), environment, send)).status, 200);
+  }
+  assert.deepEqual(keys, [`gallery-inquiry/${key}`, `gallery-inquiry/${key}`, null]);
+});
+
 test('invalid inputs and non-available works never contact provider', async () => {
   for (const body of [null, [], '{', { ...payload, name: ' ' }, { ...payload, email: 'bad' }, { ...payload, email: 'a@b.com\r\nBcc:x@y.com' },
     { ...payload, message: 'a'.repeat(5001) }, { ...payload, message: 12 }, { ...payload, artworkId: 'missing' }, { ...payload, artworkId: 'art-03' }]) {

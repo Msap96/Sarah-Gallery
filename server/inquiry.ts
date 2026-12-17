@@ -55,6 +55,7 @@ export async function handleInquiry(request: Request, env: InquiryEnvironment, s
   const email = typeof input.email === 'string' ? input.email.trim() : '';
   const message = typeof input.message === 'string' ? input.message.trim() : '';
   const work = artworks.find(a => a.id === input.artworkId && a.status === 'available');
+  const idempotencyKey = request.headers.get('idempotency-key');
   if (!name || name.length > 120 || /[\r\n]/.test(name) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length > 5000 || !work || (input.message !== undefined && typeof input.message !== 'string')) {
     return reply(400, 'Please check your name, email, message and artwork availability.');
   }
@@ -64,9 +65,13 @@ export async function handleInquiry(request: Request, env: InquiryEnvironment, s
   try {
     const limit = await env.INQUIRY_LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'unknown' });
     if (!limit.success) return reply(429, 'Too many requests. Please wait a minute and try again.');
+    const headers = new Headers({ Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' });
+    if (idempotencyKey && /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(idempotencyKey)) {
+      headers.set('Idempotency-Key', `gallery-inquiry/${idempotencyKey}`);
+    }
     const result = await send('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
         from: env.INQUIRY_FROM,
         to: [env.INQUIRY_TO],

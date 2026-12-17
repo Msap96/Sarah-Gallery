@@ -43,13 +43,13 @@ export const ArtworkCard: React.FC<Props> = ({ artwork, index, compact = false }
           <div className="flex items-center justify-between text-[10px] uppercase tracking-widest font-bold mt-2">
             {artwork.price > 0 ? (
               <span>${artwork.price.toLocaleString()}</span>
-            ) : (
+            ) : artwork.status === 'available' ? (
               <span className="text-[#756654]">Inquire</span>
-            )}
+            ) : null}
             {artwork.status === 'sold' ? (
-              <span className="text-[#756654] italic">Sold</span>
+              <span className="ml-auto text-[#756654] italic">Sold</span>
             ) : artwork.status === 'not-for-sale' ? (
-              <span className="text-[#756654] italic">Not for sale</span>
+              <span className="ml-auto text-[#756654] italic">Not for sale</span>
             ) : (
               <span className="text-[#5E503F]">Available</span>
             )}
